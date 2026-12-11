@@ -135,3 +135,15 @@ The system will look for `package.json` (using the `main` field) or `index.js` a
 ## Example
 
 Check `plugins/example_hello.js` for a complete working example.
+
+## Bundled Plugin: Floo
+
+`plugins/floo.js` connects the agent to the remote [Floo](https://getfloo.com) MCP server, so it can build and run production web apps (hosting, Postgres, auth, scheduled jobs, storage and code-execution sandboxes) instead of only executing on the local machine.
+
+To enable it, get a Floo API key (see the [Floo MCP guide](https://getfloo.com/docs/guides/mcp)) and start the agent with it set:
+
+```bash
+FLOO_KEY=<your key> pnpm start
+```
+
+On startup the plugin discovers the server's tools and registers each one with a `floo_` prefix. Without `FLOO_KEY` set, the plugin registers no tools and has no effect.
